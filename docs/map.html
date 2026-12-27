@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map: Paths and Layers – CrownMap guide</title>
+<meta name="description" content="The Map reads the files in your project and shows how they connect. It updates when you save a file, and it needs no org.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="guide.css"><script src="theme.js"></script></head>
+<body><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28">CrownMap <span>guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><ul id="found" hidden></ul></div><button type="button" id="theme" aria-label="Change between light and dark">Theme</button></header>
+<div class="layout"><nav id="nav" aria-label="Guide"><h2>Start here</h2><ul><li><a href="index.html">Welcome</a></li><li><a href="install.html">Install and set up</a></li><li><a href="first-steps.html">Your first 15 minutes</a></li><li><a href="safety.html">Safe by default</a></li></ul><h2>Understand your project</h2><ul><li><a href="map.html" aria-current="page">Map: Paths and Layers</a></li><li><a href="data-model.html">Map: Data model</a></li><li><a href="agents.html">Map: AI agents</a></li><li><a href="on-save.html">Map: On save</a></li><li><a href="impact.html">Map: Impact and Changes</a></li><li><a href="access.html">Map: Access</a></li></ul><h2>Work with orgs</h2><ul><li><a href="orgs.html">Orgs and scratch orgs</a></li><li><a href="deploy.html">Deploy and retrieve</a></li><li><a href="tests.html">Apex tests</a></li><li><a href="query.html">Query</a></li><li><a href="commands.html">All commands</a></li></ul><h2>Ship</h2><ul><li><a href="packages.html">Packages</a></li></ul><h2>Look it up</h2><ul><li><a href="recipes.html">Everyday recipes</a></li><li><a href="problems.html">Fix a problem</a></li><li><a href="glossary.html">Glossary and shortcuts</a></li></ul></nav>
+<main id="main"><h1>Map: Paths and Layers</h1>
+<p>The Map reads the files in your project and shows how they connect. It updates when you save a file, and it needs no org.</p>
+<h2 id="the-eight-views">The eight views<a class="anchor" href="#the-eight-views" aria-label="Link to this section">#</a></h2>
+<div class="table"><table><thead><tr><th>View</th><th>The question it answers</th></tr></thead><tbody><tr><td><strong>Paths</strong></td><td>What leads to this component, and what does it use?</td></tr><tr><td><strong>Layers</strong></td><td>What is in this project?</td></tr><tr><td><a href="data-model.html"><strong>Data model</strong></a></td><td>What does this project store, and how is it linked?</td></tr><tr><td><a href="agents.html"><strong>Agents</strong></a></td><td>What can this AI agent do, and what does it change?</td></tr><tr><td><a href="on-save.html"><strong>On save</strong></a></td><td>What runs when a record is saved, and in what order?</td></tr><tr><td><a href="impact.html"><strong>Impact</strong></a></td><td>If I change or delete this, what is affected?</td></tr><tr><td><a href="access.html"><strong>Access</strong></a></td><td>Who can see or change this?</td></tr><tr><td><a href="impact.html#changes"><strong>Changes</strong></a></td><td>What do all my current edits affect together?</td></tr></tbody></table></div>
+<p><strong>Search</strong> works in every view. It finds components and fields.</p>
+<p><strong>Friendly</strong> shows names the way people say them, such as <em>Invoice Service</em>. <strong>API names</strong> shows them as they are in the code, such as <code>InvoiceService</code>.</p>
+<h2 id="paths-follow-one-thing">Paths: follow one thing<a class="anchor" href="#paths-follow-one-thing" aria-label="Link to this section">#</a></h2>
+<p>Search for a class, trigger, Flow, object or Lightning component and choose it.</p>
+<figure><a class="only-light" href="images/map-light.webp"><img src="images/map-light.webp" alt="The map of InvoiceService" loading="lazy"></a><a class="only-dark" href="images/map-dark.webp"><img src="images/map-dark.webp" alt="The map of InvoiceService" loading="lazy"></a><figcaption>The map of InvoiceService</figcaption></figure>
+<h3 id="read-the-drawing">Read the drawing<a class="anchor" href="#read-the-drawing" aria-label="Link to this section">#</a></h3>
+<ul><li>The box with the bright border is where you started.</li><li>Arrows lead <strong>from</strong> what starts something <strong>to</strong> what it uses. In the picture, a payment is saved, which starts <code>Payment Trigger</code>, which calls <code>Payment Service</code>, which calls <code>Invoice Service</code>.</li><li>The word on an arrow says what happens: <em>calls</em>, <em>reads</em>, <em>updates</em>, <em>publishes</em>.</li><li>A red or yellow mark on a box means there is something worth looking at.</li></ul>
+<p>Use the <strong>Calls</strong>, <strong>Reads</strong> and <strong>Changes</strong> buttons to hide arrows you do not need.</p>
+<h3 id="read-the-panel">Read the panel<a class="anchor" href="#read-the-panel" aria-label="Link to this section">#</a></h3>
+<p>Choose a box to see its details:</p>
+<ul><li>What uses it, what it reads, what it changes, and which test covers it.</li><li>Anything worth looking at, with a suggestion.</li><li>Links to the exact lines.</li></ul>
+<p><strong>Map from here</strong> makes that box the new starting point. <strong>Impact</strong> and <strong>Access</strong> open those views for it. <strong>Open source</strong> opens the file.</p>
+<h3 id="an-example-with-code">An example with code<a class="anchor" href="#an-example-with-code" aria-label="Link to this section">#</a></h3>
+<p>In Acme Billing, <code>InvoiceService</code> has this line:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><b>update</b> <b>as</b> <b>system</b> invoices;</code></pre></div>
+<p>The panel shows a warning: <strong>Saves invoice records in system mode</strong>. It explains that Salesforce will not check whether the user may change these records, and suggests <code>as user</code> unless this is deliberate:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><b>update</b> <b>as</b> <b>user</b> invoices;</code></pre></div>
+<p>You did not have to read the class to find it.</p>
+<h3 id="follow-a-save-further">Follow a save further<a class="anchor" href="#follow-a-save-further" aria-label="Link to this section">#</a></h3>
+<p>Tick <strong>Follow what each save starts</strong> to include the triggers and Flows that run because a record on the path was saved.</p>
+<h2 id="layers-see-everything">Layers: see everything<a class="anchor" href="#layers-see-everything" aria-label="Link to this section">#</a></h2>
+<p>Layers puts the whole project in columns, from what starts things on the left to data and permissions on the right.</p>
+<figure><a class="only-light" href="images/layers-light.webp"><img src="images/layers-light.webp" alt="All components, by layer" loading="lazy"></a><a class="only-dark" href="images/layers-dark.webp"><img src="images/layers-dark.webp" alt="All components, by layer" loading="lazy"></a><figcaption>All components, by layer</figcaption></figure>
+<p>Use it on your first day with a project, to see how much there is and what kind.</p>
+<h2 id="start-without-knowing-any-names">Start without knowing any names<a class="anchor" href="#start-without-knowing-any-names" aria-label="Link to this section">#</a></h2>
+<p>Open <strong>Map</strong> and do not search. The first page suggests places to begin:</p>
+<ul><li><strong>Worth a look</strong>: possible problems in the project.</li><li><strong>What sets things off</strong>: screens, saves, schedules and incoming requests.</li><li><strong>Most connected objects</strong>: usually the heart of the project.</li></ul>
+<h2 id="open-the-map-from-a-file">Open the Map from a file<a class="anchor" href="#open-the-map-from-a-file" aria-label="Link to this section">#</a></h2>
+<p>Right-click a file in the Explorer or the editor and choose:</p>
+<ul><li><strong>Show in CrownMap</strong></li><li><strong>What Happens on Save</strong></li><li><strong>What Would a Change Affect</strong></li><li><strong>Who Can Use This</strong></li><li><strong>Show the Data Model</strong></li></ul>
+<p>You see only the ones that make sense for that file.</p>
+<h2 id="how-sure-is-it">How sure is it?<a class="anchor" href="#how-sure-is-it" aria-label="Link to this section">#</a></h2>
+<p>Most connections are written plainly in your files. When one is not, it has a mark:</p>
+<ul><li><strong>Inferred</strong>: likely, but the code does not say it outright.</li><li><strong>Unknown</strong>: the code decides while it runs. For example:</li></ul>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>String soql = <q>'SELECT Id, Name FROM '</q> + objectName;</code></pre></div>
+<p>Nobody can tell from the file which object this reads. CrownMap says so instead of guessing.</p>
+<h2 id="export-what-you-see">Export what you see<a class="anchor" href="#export-what-you-see" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Export</strong> at the top right.</p>
+<figure><a class="only-light" href="images/export-light.webp"><img src="images/export-light.webp" alt="The Export menu" loading="lazy"></a><a class="only-dark" href="images/export-dark.webp"><img src="images/export-dark.webp" alt="The Export menu" loading="lazy"></a><figcaption>The Export menu</figcaption></figure>
+<div class="table"><table><thead><tr><th>Choose</th><th>Good for</th></tr></thead><tbody><tr><td><strong>Copy as Markdown</strong></td><td>A pull request, wiki or chat</td></tr><tr><td><strong>Copy as Mermaid diagram</strong></td><td>A diagram that GitHub and many wikis can draw</td></tr><tr><td><strong>Save as Word</strong></td><td>A document for people who do not use VS Code</td></tr><tr><td><strong>Save as Markdown</strong></td><td>A file in your repository</td></tr><tr><td><strong>Save picture</strong> (PNG or SVG)</td><td>Slides and design documents</td></tr></tbody></table></div>
+<p>Diagrams and pictures are offered when a map is on the screen. Exports include component names and file paths.</p>
+<h2 id="what-the-map-cannot-see">What the Map cannot see<a class="anchor" href="#what-the-map-cannot-see" aria-label="Link to this section">#</a></h2>
+<p>It reads only the files in this project. It does not include installed packages, sharing rules, who holds a permission set, or anything that exists only in the org.</p>
+<h2 id="with-the-keyboard">With the keyboard<a class="anchor" href="#with-the-keyboard" aria-label="Link to this section">#</a></h2>
+<ul><li>Tab moves between boxes. Enter opens the details. Escape goes back.</li><li>In Search, Enter opens the first result.</li></ul>
+<div class="next"><a href="safety.html"><small>Previous</small>Safe by default</a><a class="fwd" href="data-model.html"><small>Next</small>Map: Data model</a></div>
+<footer>CrownMap by Crownplum. Not affiliated with or endorsed by Salesforce.</footer></main>
+<div class="toc"><h2>On this page</h2><ul><li><a href="#the-eight-views">The eight views</a></li><li><a href="#paths-follow-one-thing">Paths: follow one thing</a></li><li><a href="#layers-see-everything">Layers: see everything</a></li><li><a href="#start-without-knowing-any-names">Start without knowing any names</a></li><li><a href="#open-the-map-from-a-file">Open the Map from a file</a></li><li><a href="#how-sure-is-it">How sure is it?</a></li><li><a href="#export-what-you-see">Export what you see</a></li><li><a href="#what-the-map-cannot-see">What the Map cannot see</a></li><li><a href="#with-the-keyboard">With the keyboard</a></li></ul></div></div>
+<script src="search.js"></script><script src="guide.js"></script></body></html>

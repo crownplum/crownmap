@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact and Changes – CrownMap guide</title>
+<meta name="description" content="Impact answers &quot;what if I change this?&quot; for one thing. Changes answers it for everything you have already edited.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="guide.css"><script src="theme.js"></script></head>
+<body><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28">CrownMap <span>guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><ul id="found" hidden></ul></div><button type="button" id="theme" aria-label="Change between light and dark">Theme</button></header>
+<div class="layout"><nav id="nav" aria-label="Guide"><h2>Start here</h2><ul><li><a href="index.html">Welcome</a></li><li><a href="install.html">Install and set up</a></li><li><a href="first-steps.html">Your first 15 minutes</a></li><li><a href="safety.html">Safe by default</a></li></ul><h2>Understand your project</h2><ul><li><a href="map.html">Map: Paths and Layers</a></li><li><a href="data-model.html">Map: Data model</a></li><li><a href="agents.html">Map: AI agents</a></li><li><a href="on-save.html">Map: On save</a></li><li><a href="impact.html" aria-current="page">Map: Impact and Changes</a></li><li><a href="access.html">Map: Access</a></li></ul><h2>Work with orgs</h2><ul><li><a href="orgs.html">Orgs and scratch orgs</a></li><li><a href="deploy.html">Deploy and retrieve</a></li><li><a href="tests.html">Apex tests</a></li><li><a href="query.html">Query</a></li><li><a href="commands.html">All commands</a></li></ul><h2>Ship</h2><ul><li><a href="packages.html">Packages</a></li></ul><h2>Look it up</h2><ul><li><a href="recipes.html">Everyday recipes</a></li><li><a href="problems.html">Fix a problem</a></li><li><a href="glossary.html">Glossary and shortcuts</a></li></ul></nav>
+<main id="main"><h1>Impact and Changes</h1>
+<p><strong>Impact</strong> answers &quot;what if I change this?&quot; for one thing. <strong>Changes</strong> answers it for everything you have already edited.</p>
+<h2 id="impact-before-you-change-something">Impact: before you change something<a class="anchor" href="#impact-before-you-change-something" aria-label="Link to this section">#</a></h2>
+<ol><li>On the Map, choose <strong>Impact</strong>.</li><li>Search for a field, class, object, Flow, custom label, custom permission or other component.</li><li>For a class or object, use <strong>Look at</strong> to narrow it to one method or field.</li></ol>
+<p>Or right-click a file and choose <strong>What Would a Change Affect</strong>.</p>
+<figure><a class="only-light" href="images/impact-light.webp"><img src="images/impact-light.webp" alt="What a change to the Status field would affect" loading="lazy"></a><a class="only-dark" href="images/impact-dark.webp"><img src="images/impact-dark.webp" alt="What a change to the Status field would affect" loading="lazy"></a><figcaption>What a change to the Status field would affect</figcaption></figure>
+<h3 id="read-the-page">Read the page<a class="anchor" href="#read-the-page" aria-label="Link to this section">#</a></h3>
+<div class="table"><table><thead><tr><th>Part</th><th>What it tells you</th></tr></thead><tbody><tr><td><strong>Uses it</strong></td><td>Every component that reads it, sets it or depends on it, with a link to each line</td></tr><tr><td><strong>Where it would be noticed</strong></td><td>The screens, Flows and jobs through which people would feel it</td></tr><tr><td><strong>Tests to run</strong></td><td>Tests that reach the affected code</td></tr><tr><td><strong>Tests that use it</strong></td><td>Tests you may need to update as well</td></tr><tr><td><strong>Cannot tell</strong></td><td>Code that chooses its object while it runs. Check these yourself</td></tr></tbody></table></div>
+<h3 id="example-rename-a-field-safely">Example: rename a field safely<a class="anchor" href="#example-rename-a-field-safely" aria-label="Link to this section">#</a></h3>
+<p>You want to rename <code>Status__c</code> on Invoice. Impact lists four components, among them:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><i>// InvoiceSelector.cls, line 15</i>
+WHERE Status__c = <q>'Open'</q> AND Due_Date__c &lt; :asOf
+
+<i>// InvoiceService.cls, line 7</i>
+inv.Status__c = <q>'Overdue'</q>;</code></pre></div>
+<p>Work down the list and choose each link to go to the line. When every entry is updated, run the test it names.</p>
+<h3 id="is-it-safe-to-delete">Is it safe to delete?<a class="anchor" href="#is-it-safe-to-delete" aria-label="Link to this section">#</a></h3>
+<p>If nothing uses the item, the page says so. Before you delete it, remember what is not checked: reports and list views that are not saved in the project, installed packages, and anything that exists only in the org.</p>
+<h2 id="changes">Changes<a class="anchor" href="#changes" aria-label="Link to this section">#</a></h2>
+<p>Open <strong>Changes</strong> when you have edited some files and want to know what they affect <strong>together</strong>. It is useful before you deploy and before you ask for a review.</p>
+<figure><a class="only-light" href="images/changes-light.webp"><img src="images/changes-light.webp" alt="Everything the current edits affect" loading="lazy"></a><a class="only-dark" href="images/changes-dark.webp"><img src="images/changes-dark.webp" alt="Everything the current edits affect" loading="lazy"></a><figcaption>Everything the current edits affect</figcaption></figure>
+<ol><li>On the Map, choose <strong>Changes</strong>, or choose <strong>Check my changes</strong> on Home.</li><li>In <strong>Compare with</strong>, choose the last commit, or the branch you started from.</li></ol>
+<p>You see:</p>
+<ul><li><strong>You changed</strong>: the components you edited, down to the method.</li><li><strong>Also affected</strong>: components you did not touch that use something you changed.</li><li><strong>Where it would be noticed</strong> and <strong>Tests to run</strong>.</li><li>A line that names anything you changed that <strong>no test reaches</strong>.</li></ul>
+<p><strong>Choose it in Tests</strong> ticks those tests on the Tests screen. Tests run on the code in the org, so deploy your changes first.</p>
+<p>Choose <strong>Map</strong> at the top right to see the same thing as a drawing.</p>
+<figure><a class="only-light" href="images/changes-map-light.webp"><img src="images/changes-map-light.webp" alt="The same changes as a map" loading="lazy"></a><a class="only-dark" href="images/changes-map-dark.webp"><img src="images/changes-map-dark.webp" alt="The same changes as a map" loading="lazy"></a><figcaption>The same changes as a map</figcaption></figure>
+<aside><p><strong>Tip for reviews:</strong> choose <strong>Export</strong>, then <strong>Copy as Markdown</strong>, and paste the result into your pull request. Reviewers see what else to check.</p></aside>
+<p>Changes needs Git. CrownMap only reads from it. It never commits, switches branches or downloads anything.</p>
+<div class="next"><a href="on-save.html"><small>Previous</small>Map: On save</a><a class="fwd" href="access.html"><small>Next</small>Map: Access</a></div>
+<footer>CrownMap by Crownplum. Not affiliated with or endorsed by Salesforce.</footer></main>
+<div class="toc"><h2>On this page</h2><ul><li><a href="#impact-before-you-change-something">Impact: before you change something</a></li><li><a href="#changes">Changes</a></li></ul></div></div>
+<script src="search.js"></script><script src="guide.js"></script></body></html>

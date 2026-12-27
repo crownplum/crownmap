@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy and retrieve – CrownMap guide</title>
+<meta name="description" content="Both start with a comparison, so you only move what you mean to.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="guide.css"><script src="theme.js"></script></head>
+<body><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28">CrownMap <span>guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><ul id="found" hidden></ul></div><button type="button" id="theme" aria-label="Change between light and dark">Theme</button></header>
+<div class="layout"><nav id="nav" aria-label="Guide"><h2>Start here</h2><ul><li><a href="index.html">Welcome</a></li><li><a href="install.html">Install and set up</a></li><li><a href="first-steps.html">Your first 15 minutes</a></li><li><a href="safety.html">Safe by default</a></li></ul><h2>Understand your project</h2><ul><li><a href="map.html">Map: Paths and Layers</a></li><li><a href="data-model.html">Map: Data model</a></li><li><a href="agents.html">Map: AI agents</a></li><li><a href="on-save.html">Map: On save</a></li><li><a href="impact.html">Map: Impact and Changes</a></li><li><a href="access.html">Map: Access</a></li></ul><h2>Work with orgs</h2><ul><li><a href="orgs.html">Orgs and scratch orgs</a></li><li><a href="deploy.html" aria-current="page">Deploy and retrieve</a></li><li><a href="tests.html">Apex tests</a></li><li><a href="query.html">Query</a></li><li><a href="commands.html">All commands</a></li></ul><h2>Ship</h2><ul><li><a href="packages.html">Packages</a></li></ul><h2>Look it up</h2><ul><li><a href="recipes.html">Everyday recipes</a></li><li><a href="problems.html">Fix a problem</a></li><li><a href="glossary.html">Glossary and shortcuts</a></li></ul></nav>
+<main id="main"><h1>Deploy and retrieve</h1>
+<ul><li><strong>Deploy</strong> sends files from your project to an org.</li><li><strong>Retrieve</strong> brings the org's version into your project.</li></ul>
+<p>Both start with a comparison, so you only move what you mean to.</p>
+<h2 id="compare">Compare<a class="anchor" href="#compare" aria-label="Link to this section">#</a></h2>
+<ol><li>Choose <strong>Deploy</strong> in the sidebar.</li><li>Choose the <strong>Org</strong>, and a <strong>Folder</strong> if you want only part of the project.</li><li>Choose <strong>Compare</strong>.</li></ol>
+<figure><a class="only-light" href="images/deploy-light.webp"><img src="images/deploy-light.webp" alt="What differs between the project and the org" loading="lazy"></a><a class="only-dark" href="images/deploy-dark.webp"><img src="images/deploy-dark.webp" alt="What differs between the project and the org" loading="lazy"></a><figcaption>What differs between the project and the org</figcaption></figure>
+<div class="table"><table><thead><tr><th>Group</th><th>What it means</th></tr></thead><tbody><tr><td><strong>Different</strong></td><td>Both have it, with different content</td></tr><tr><td><strong>Only in this project</strong></td><td>Deploying adds it to the org</td></tr><tr><td><strong>Only in the org</strong></td><td>Retrieving adds it to your project</td></tr></tbody></table></div>
+<p>Comparing changes nothing on either side, so it works on a locked org. Differences that are only layout are left out.</p>
+<p><strong>Also find components that are only in the org</strong> makes the comparison slower. Turn it off when you only want to deploy. It covers the most common types, not every type.</p>
+<h3 id="see-what-is-different">See what is different<a class="anchor" href="#see-what-is-different" aria-label="Link to this section">#</a></h3>
+<p>Choose <strong>See changes</strong>. The two versions open side by side. <strong>The org is on the left and your project is on the right</strong>, and each side says whose it is.</p>
+<figure><a class="only-light" href="images/editor-diff-light.webp"><img src="images/editor-diff-light.webp" alt="The org's version beside yours" loading="lazy"></a><a class="only-dark" href="images/editor-diff-dark.webp"><img src="images/editor-diff-dark.webp" alt="The org's version beside yours" loading="lazy"></a><figcaption>The org's version beside yours</figcaption></figure>
+<p>In this example the org multiplies by a fixed <code>0.2</code>, while your project uses <code>rate / 100</code>.</p>
+<h2 id="deploy">Deploy<a class="anchor" href="#deploy" aria-label="Link to this section">#</a></h2>
+<ol><li>Tick what you want to send.</li><li>Choose <strong>Deploy</strong>. If the org is locked, unlock it first.</li></ol>
+<figure><a class="only-light" href="images/deploy-review-light.webp"><img src="images/deploy-review-light.webp" alt="Checking a deployment before it is sent" loading="lazy"></a><a class="only-dark" href="images/deploy-review-dark.webp"><img src="images/deploy-review-dark.webp" alt="Checking a deployment before it is sent" loading="lazy"></a><figcaption>Checking a deployment before it is sent</figcaption></figure>
+<ol start="3"><li>Read what will be <strong>replaced</strong> and what will be <strong>added</strong>.</li><li>Choose the tests:</li></ol>
+<div class="table"><table><thead><tr><th>Choice</th><th>When to use it</th></tr></thead><tbody><tr><td><strong>Let Salesforce decide</strong></td><td>Usually. Production runs all your local tests when there is Apex; other orgs run none</td></tr><tr><td><strong>Run related tests</strong> or <strong>Run tests I choose</strong></td><td>You want a quicker answer from the tests that matter</td></tr><tr><td><strong>Run all local tests</strong></td><td>You want to be thorough</td></tr></tbody></table></div>
+<ol start="5"><li>Choose <strong>Check only</strong> to try it without changing the org, or <strong>Deploy</strong> to do it.</li></ol>
+<p>For production, you also type the org's name.</p>
+<aside><p><strong>Tip:</strong> use <strong>Check only</strong> on production a day early. You find out about failing tests while there is still time.</p></aside>
+<h3 id="if-salesforce-rejects-it">If Salesforce rejects it<a class="anchor" href="#if-salesforce-rejects-it" aria-label="Link to this section">#</a></h3>
+<p>Nothing is deployed. The problems are listed on the screen and in VS Code's <strong>Problems</strong> panel, and marked at the line in your file. Fix them and deploy again.</p>
+<h3 id="if-someone-else-changed-the-same-thing">If someone else changed the same thing<a class="anchor" href="#if-someone-else-changed-the-same-thing" aria-label="Link to this section">#</a></h3>
+<p>Salesforce refuses the deployment, so that you do not overwrite a colleague's work by accident. Compare again, look at their change, and retrieve it if you want to keep it. Tick <strong>Replace changes in the org</strong> only when you are sure.</p>
+<h2 id="retrieve">Retrieve<a class="anchor" href="#retrieve" aria-label="Link to this section">#</a></h2>
+<ol><li>Tick what you want to bring back.</li><li>Choose <strong>Retrieve</strong> and read what will be replaced.</li><li>Confirm.</li></ol>
+<p>The org does not change, so this works on a locked org.</p>
+<h3 id="undo-a-retrieve">Undo a retrieve<a class="anchor" href="#undo-a-retrieve" aria-label="Link to this section">#</a></h3>
+<p>CrownMap keeps a copy of your files first. Choose <strong>Put my files back</strong> in the message that appears, or in the task under <strong>Activity</strong>. This stops working if you edit one of those files afterwards, so that your edits are not lost.</p>
+<div class="next"><a href="orgs.html"><small>Previous</small>Orgs and scratch orgs</a><a class="fwd" href="tests.html"><small>Next</small>Apex tests</a></div>
+<footer>CrownMap by Crownplum. Not affiliated with or endorsed by Salesforce.</footer></main>
+<div class="toc"><h2>On this page</h2><ul><li><a href="#compare">Compare</a></li><li><a href="#deploy">Deploy</a></li><li><a href="#retrieve">Retrieve</a></li></ul></div></div>
+<script src="search.js"></script><script src="guide.js"></script></body></html>

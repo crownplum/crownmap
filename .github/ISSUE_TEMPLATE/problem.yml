@@ -1,0 +1,53 @@
+name: Report a problem
+description: Something does not work, or shows the wrong thing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**This page is public.** Please leave out org names, usernames, passwords, tokens and customer data."
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Which screen?
+      options: [Home, Map, Deploy, Tests, Query, Packages, Orgs, All commands, New scratch org, Something else]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CrownMap version
+      description: Shown on CrownMap's page in the Extensions view.
+      placeholder: 0.9.0
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your computer
+      options: [Mac, Windows, Linux]
+    validations:
+      required: true
+  - type: input
+    id: cli
+    attributes:
+      label: Salesforce CLI version
+      description: "In a terminal, run: sf --version. Leave this empty if you do not use it."
+  - type: textarea
+    id: more
+    attributes:
+      label: Error message or screenshot
+      description: Check that it shows nothing private.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: I checked that nothing private is in this report.
+          required: true

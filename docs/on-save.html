@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map: On save – CrownMap guide</title>
+<meta name="description" content="When someone saves a record, Salesforce may run Flows, triggers and rules, in a fixed order. This view shows that order for your project.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="guide.css"><script src="theme.js"></script></head>
+<body><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28">CrownMap <span>guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><ul id="found" hidden></ul></div><button type="button" id="theme" aria-label="Change between light and dark">Theme</button></header>
+<div class="layout"><nav id="nav" aria-label="Guide"><h2>Start here</h2><ul><li><a href="index.html">Welcome</a></li><li><a href="install.html">Install and set up</a></li><li><a href="first-steps.html">Your first 15 minutes</a></li><li><a href="safety.html">Safe by default</a></li></ul><h2>Understand your project</h2><ul><li><a href="map.html">Map: Paths and Layers</a></li><li><a href="data-model.html">Map: Data model</a></li><li><a href="agents.html">Map: AI agents</a></li><li><a href="on-save.html" aria-current="page">Map: On save</a></li><li><a href="impact.html">Map: Impact and Changes</a></li><li><a href="access.html">Map: Access</a></li></ul><h2>Work with orgs</h2><ul><li><a href="orgs.html">Orgs and scratch orgs</a></li><li><a href="deploy.html">Deploy and retrieve</a></li><li><a href="tests.html">Apex tests</a></li><li><a href="query.html">Query</a></li><li><a href="commands.html">All commands</a></li></ul><h2>Ship</h2><ul><li><a href="packages.html">Packages</a></li></ul><h2>Look it up</h2><ul><li><a href="recipes.html">Everyday recipes</a></li><li><a href="problems.html">Fix a problem</a></li><li><a href="glossary.html">Glossary and shortcuts</a></li></ul></nav>
+<main id="main"><h1>Map: On save</h1>
+<p>When someone saves a record, Salesforce may run Flows, triggers and rules, in a fixed order. This view shows that order for your project.</p>
+<p>Use it when:</p>
+<ul><li>a field ends up with a value nobody typed</li><li>a save is slow, or fails with a confusing error</li><li>you want to add automation and need to know what is already there</li></ul>
+<h2 id="open-it">Open it<a class="anchor" href="#open-it" aria-label="Link to this section">#</a></h2>
+<ol><li>On the Map, choose <strong>On save</strong>.</li><li>Choose the object, and whether the record is <strong>created</strong>, <strong>updated</strong> or <strong>deleted</strong>.</li></ol>
+<p>Or right-click a trigger, Flow, object or field file and choose <strong>What Happens on Save</strong>.</p>
+<figure><a class="only-light" href="images/save-light.webp"><img src="images/save-light.webp" alt="What runs when a payment is updated" loading="lazy"></a><a class="only-dark" href="images/save-dark.webp"><img src="images/save-dark.webp" alt="What runs when a payment is updated" loading="lazy"></a><figcaption>What runs when a payment is updated</figcaption></figure>
+<h2 id="read-it-from-the-top">Read it from the top<a class="anchor" href="#read-it-from-the-top" aria-label="Link to this section">#</a></h2>
+<ol><li><strong>Warnings</strong> come first.</li><li><strong>Fields that change on the way</strong> lists each field that automation sets, and what sets it, in order. The last one in the list wins.</li><li><strong>What runs, in order</strong> shows each step that has something from your project. The numbers are positions in Salesforce's documented order.</li></ol>
+<p><strong>See what that starts</strong> follows a save into the next object. <strong>Show steps with nothing from this project</strong> shows the full order, which is useful for learning it.</p>
+<h2 id="example-a-trigger-that-starts-itself-again">Example: a trigger that starts itself again<a class="anchor" href="#example-a-trigger-that-starts-itself-again" aria-label="Link to this section">#</a></h2>
+<p>Acme Billing has this trigger:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><b>trigger</b> PaymentTrigger <b>on</b> Payment__c (<b>after</b> <b>insert</b>, <b>after</b> <b>update</b>) {
+    <b>new</b> PaymentService().reconcile(Trigger.newMap.keySet());
+}</code></pre></div>
+<p>And <code>reconcile</code> saves the same payments again:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><b>for</b> (Payment__c payment : payments) {
+    payment.Reconciled_On__c = System.now();
+}
+<b>update</b> payments;   <i>// starts PaymentTrigger again</i></code></pre></div>
+<p>Saving a payment runs the trigger, which saves the payment, which runs the trigger, and so on until Salesforce stops it and undoes everything. The view shows this as <strong>Saving a payment can restart itself</strong>.</p>
+<p>One way to fix it is to save only the records that still need the change:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>List&lt;Payment__c&gt; toUpdate = <b>new</b> List&lt;Payment__c&gt;();
+<b>for</b> (Payment__c payment : payments) {
+    <b>if</b> (payment.Reconciled_On__c == <b>null</b>) {
+        payment.Reconciled_On__c = System.now();
+        toUpdate.add(payment);
+    }
+}
+<b>update</b> toUpdate;</code></pre></div>
+<p>For this to work, add <code>Reconciled_On__c</code> to the query that loads the payments.</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
+<ul><li>The order comes from Salesforce's Apex Developer Guide.</li><li>Several Flows or triggers on the same step may not run in the order shown, unless Salesforce lets you set it.</li><li>Automation from installed packages, or that exists only in the org, is not shown.</li></ul>
+<div class="next"><a href="agents.html"><small>Previous</small>Map: AI agents</a><a class="fwd" href="impact.html"><small>Next</small>Map: Impact and Changes</a></div>
+<footer>CrownMap by Crownplum. Not affiliated with or endorsed by Salesforce.</footer></main>
+<div class="toc"><h2>On this page</h2><ul><li><a href="#open-it">Open it</a></li><li><a href="#read-it-from-the-top">Read it from the top</a></li><li><a href="#example-a-trigger-that-starts-itself-again">Example: a trigger that starts itself again</a></li><li><a href="#good-to-know">Good to know</a></li></ul></div></div>
+<script src="search.js"></script><script src="guide.js"></script></body></html>

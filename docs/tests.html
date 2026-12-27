@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex tests – CrownMap guide</title>
+<meta name="description" content="Tests run in an org, on the code that is in the org. If you have just edited something, deploy it first. Salesforce undoes any records a test creates.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="guide.css"><script src="theme.js"></script></head>
+<body><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28">CrownMap <span>guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><ul id="found" hidden></ul></div><button type="button" id="theme" aria-label="Change between light and dark">Theme</button></header>
+<div class="layout"><nav id="nav" aria-label="Guide"><h2>Start here</h2><ul><li><a href="index.html">Welcome</a></li><li><a href="install.html">Install and set up</a></li><li><a href="first-steps.html">Your first 15 minutes</a></li><li><a href="safety.html">Safe by default</a></li></ul><h2>Understand your project</h2><ul><li><a href="map.html">Map: Paths and Layers</a></li><li><a href="data-model.html">Map: Data model</a></li><li><a href="agents.html">Map: AI agents</a></li><li><a href="on-save.html">Map: On save</a></li><li><a href="impact.html">Map: Impact and Changes</a></li><li><a href="access.html">Map: Access</a></li></ul><h2>Work with orgs</h2><ul><li><a href="orgs.html">Orgs and scratch orgs</a></li><li><a href="deploy.html">Deploy and retrieve</a></li><li><a href="tests.html" aria-current="page">Apex tests</a></li><li><a href="query.html">Query</a></li><li><a href="commands.html">All commands</a></li></ul><h2>Ship</h2><ul><li><a href="packages.html">Packages</a></li></ul><h2>Look it up</h2><ul><li><a href="recipes.html">Everyday recipes</a></li><li><a href="problems.html">Fix a problem</a></li><li><a href="glossary.html">Glossary and shortcuts</a></li></ul></nav>
+<main id="main"><h1>Apex tests</h1>
+<p>Tests run in an org, on the code that is <strong>in the org</strong>. If you have just edited something, <a href="deploy.html">deploy it</a> first. Salesforce undoes any records a test creates.</p>
+<h2 id="run-tests">Run tests<a class="anchor" href="#run-tests" aria-label="Link to this section">#</a></h2>
+<p>Running tests needs an unlocked org.</p>
+<p><strong>One test, from the editor.</strong> Open a test class. Choose <strong>Run in CrownMap</strong> above a test, or <strong>Run all in CrownMap</strong> above the class.</p>
+<figure><a class="only-light" href="images/editor-lens-light.webp"><img src="images/editor-lens-light.webp" alt="Links for running a test, above the code" loading="lazy"></a><a class="only-dark" href="images/editor-lens-dark.webp"><img src="images/editor-lens-dark.webp" alt="Links for running a test, above the code" loading="lazy"></a><figcaption>Links for running a test, above the code</figcaption></figure>
+<p><strong>Some classes.</strong> On the <strong>Tests</strong> screen, tick them and choose <strong>Run</strong>.</p>
+<p><strong>The ones that matter.</strong> If you have compared your project with the org, the Tests screen suggests the tests that reach what differs. The <a href="impact.html#changes">Changes</a> view can choose tests too.</p>
+<p><strong>Everything.</strong> Choose <strong>Run all local tests</strong>. This leaves out tests that belong to installed packages.</p>
+<figure><a class="only-light" href="images/tests-light.webp"><img src="images/tests-light.webp" alt="Test results and code coverage" loading="lazy"></a><a class="only-dark" href="images/tests-dark.webp"><img src="images/tests-dark.webp" alt="Test results and code coverage" loading="lazy"></a><figcaption>Test results and code coverage</figcaption></figure>
+<h2 id="when-a-test-fails">When a test fails<a class="anchor" href="#when-a-test-fails" aria-label="Link to this section">#</a></h2>
+<p>The message links to the line that failed. It is also in VS Code's <strong>Problems</strong> panel. An example:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>Assert.areEqual(<q>'Overdue'</q>, inv.Status__c);
+<i>// Assertion Failed: Expected: Overdue, Actual: Open</i></code></pre></div>
+<p><em>Expected</em> is what the test wanted. <em>Actual</em> is what it got. To see everything that sets <code>Status__c</code>, open the field in <a href="impact.html">Impact</a>. To see what runs during the save, open <a href="on-save.html">On save</a>.</p>
+<h2 id="code-coverage">Code coverage<a class="anchor" href="#code-coverage" aria-label="Link to this section">#</a></h2>
+<p><strong>Coverage</strong> is how much of your code the tests ran. Salesforce needs 75% before you can deploy Apex to production or release a package.</p>
+<p>Leave <strong>Measure code coverage</strong> ticked, and each class shows its share. Choose the <strong>missed lines</strong> button beside a class to highlight the lines that no test ran.</p>
+<figure><a class="only-light" href="images/editor-missed-light.webp"><img src="images/editor-missed-light.webp" alt="Lines that no test ran" loading="lazy"></a><a class="only-dark" href="images/editor-missed-dark.webp"><img src="images/editor-missed-dark.webp" alt="Lines that no test ran" loading="lazy"></a><figcaption>Lines that no test ran</figcaption></figure>
+<p>These are not errors. They show where a new test would help most. In the picture, nothing tests a region that has a tax rate, so a good next test is:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>@IsTest
+<b>static</b> <b>void</b> addsTaxForARegion() {
+    <b>insert</b> <b>new</b> Tax_Rate__c(Region__c = <q>'North'</q>, Rate__c = 20);
+    Invoice__c inv = <b>new</b> Invoice__c(Amount__c = 100, Region__c = <q>'North'</q>);
+
+    <b>new</b> TaxCalculator().applyTo(<b>new</b> List&lt;Invoice__c&gt;{ inv });
+
+    Assert.areEqual(20.0, inv.Tax__c);
+}</code></pre></div>
+<aside><p><strong>Tip:</strong> aim for tests that check a result, not only tests that run lines. Coverage counts both the same way, but only the first kind finds mistakes.</p></aside>
+<div class="next"><a href="deploy.html"><small>Previous</small>Deploy and retrieve</a><a class="fwd" href="query.html"><small>Next</small>Query</a></div>
+<footer>CrownMap by Crownplum. Not affiliated with or endorsed by Salesforce.</footer></main>
+<div class="toc"><h2>On this page</h2><ul><li><a href="#run-tests">Run tests</a></li><li><a href="#when-a-test-fails">When a test fails</a></li><li><a href="#code-coverage">Code coverage</a></li></ul></div></div>
+<script src="search.js"></script><script src="guide.js"></script></body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix a problem – CrownMap guide</title>
+<meta name="description" content="Find the message or symptom.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="guide.css"><script src="theme.js"></script></head>
+<body><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28">CrownMap <span>guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><ul id="found" hidden></ul></div><button type="button" id="theme" aria-label="Change between light and dark">Theme</button></header>
+<div class="layout"><nav id="nav" aria-label="Guide"><h2>Start here</h2><ul><li><a href="index.html">Welcome</a></li><li><a href="install.html">Install and set up</a></li><li><a href="first-steps.html">Your first 15 minutes</a></li><li><a href="safety.html">Safe by default</a></li></ul><h2>Understand your project</h2><ul><li><a href="map.html">Map: Paths and Layers</a></li><li><a href="data-model.html">Map: Data model</a></li><li><a href="agents.html">Map: AI agents</a></li><li><a href="on-save.html">Map: On save</a></li><li><a href="impact.html">Map: Impact and Changes</a></li><li><a href="access.html">Map: Access</a></li></ul><h2>Work with orgs</h2><ul><li><a href="orgs.html">Orgs and scratch orgs</a></li><li><a href="deploy.html">Deploy and retrieve</a></li><li><a href="tests.html">Apex tests</a></li><li><a href="query.html">Query</a></li><li><a href="commands.html">All commands</a></li></ul><h2>Ship</h2><ul><li><a href="packages.html">Packages</a></li></ul><h2>Look it up</h2><ul><li><a href="recipes.html">Everyday recipes</a></li><li><a href="problems.html" aria-current="page">Fix a problem</a></li><li><a href="glossary.html">Glossary and shortcuts</a></li></ul></nav>
+<main id="main"><h1>Fix a problem</h1>
+<p>Find the message or symptom.</p>
+<h2 id="setting-up">Setting up<a class="anchor" href="#setting-up" aria-label="Link to this section">#</a></h2>
+<h3 id="salesforce-cli-not-found">&quot;Salesforce CLI: Not found&quot;<a class="anchor" href="#salesforce-cli-not-found" aria-label="Link to this section">#</a></h3>
+<ol><li>Install the CLI from <a href="https://developer.salesforce.com/tools/salesforcecli" rel="noopener">Salesforce's page</a>.</li><li>Close VS Code completely, open it again, and choose <strong>Check again</strong> on Home.</li><li>Still not found? In a terminal, run <code>which sf</code> on a Mac, or <code>where sf</code> on Windows. In VS Code's settings, search for <strong>CrownMap</strong> and paste that path.</li></ol>
+<h3 id="no-salesforce-project">&quot;No Salesforce project&quot;<a class="anchor" href="#no-salesforce-project" aria-label="Link to this section">#</a></h3>
+<p>Open the folder that contains <code>sfdx-project.json</code> itself, not a folder above it.</p>
+<h3 id="crownmap-is-paused">&quot;CrownMap is paused&quot;<a class="anchor" href="#crownmap-is-paused" aria-label="Link to this section">#</a></h3>
+<p>VS Code does not trust this folder yet. If you know where the project came from, open the Command Palette, run <strong>Workspaces: Manage Workspace Trust</strong> and choose <strong>Trust</strong>.</p>
+<h3 id="i-cannot-find-the-crown">I cannot find the crown<a class="anchor" href="#i-cannot-find-the-crown" aria-label="Link to this section">#</a></h3>
+<p>Right-click the bar on the left side of VS Code and make sure <strong>CrownMap</strong> is ticked. Or open the Command Palette and run <strong>CrownMap: Open Home</strong>.</p>
+<h2 id="orgs">Orgs<a class="anchor" href="#orgs" aria-label="Link to this section">#</a></h2>
+<h3 id="a-button-is-greyed-out-or-an-org-is-locked">A button is greyed out, or an org is &quot;locked&quot;<a class="anchor" href="#a-button-is-greyed-out-or-an-org-is-locked" aria-label="Link to this section">#</a></h3>
+<p>Orgs start locked. On the Orgs screen, choose <strong>No, locked</strong> beside the org. See <a href="safety.html">Safe by default</a>.</p>
+<h3 id="logging-in-connected-the-wrong-org">Logging in connected the wrong org<a class="anchor" href="#logging-in-connected-the-wrong-org" aria-label="Link to this section">#</a></h3>
+<p>Your browser was still signed in to another org. Log out of Salesforce in the browser and log in again from CrownMap.</p>
+<h3 id="i-turned-on-dev-hub-but-crownmap-does-not-see-it">I turned on Dev Hub, but CrownMap does not see it<a class="anchor" href="#i-turned-on-dev-hub-but-crownmap-does-not-see-it" aria-label="Link to this section">#</a></h3>
+<p>Choose <strong>Log in again</strong> beside the org. The CLI checks for Dev Hub only when you log in.</p>
+<h3 id="i-cannot-create-a-scratch-org">I cannot create a scratch org<a class="anchor" href="#i-cannot-create-a-scratch-org" aria-label="Link to this section">#</a></h3>
+<ul><li><strong>No free scratch orgs</strong>: delete one you do not need, or wait until tomorrow if you reached the daily limit.</li><li><strong>The Dev Hub is locked</strong>: unlock it.</li><li><strong>The deployment afterwards failed</strong>: the org itself is ready. Fix the problem and deploy from the <strong>Deploy</strong> screen.</li></ul>
+<h3 id="could-not-connect-to-salesforce">&quot;Could not connect to Salesforce&quot;<a class="anchor" href="#could-not-connect-to-salesforce" aria-label="Link to this section">#</a></h3>
+<p>Usually a short network problem. Check your internet connection or VPN and try again. If you were changing something, look in the org first, because the request may have arrived.</p>
+<h2 id="map">Map<a class="anchor" href="#map" aria-label="Link to this section">#</a></h2>
+<h3 id="something-is-missing-from-the-map">Something is missing from the Map<a class="anchor" href="#something-is-missing-from-the-map" aria-label="Link to this section">#</a></h3>
+<ul><li>Is the file in a folder listed under <code>packageDirectories</code> in <code>sfdx-project.json</code>? Only those are read.</li><li>The Map's first page lists files that could not be read, under <strong>Not fully covered</strong>.</li><li>Installed packages, and anything that exists only in the org, are not on the Map.</li></ul>
+<h3 id="changes-says-there-is-nothing-to-compare">Changes says there is nothing to compare<a class="anchor" href="#changes-says-there-is-nothing-to-compare" aria-label="Link to this section">#</a></h3>
+<p>The project needs to be in a Git repository with at least one commit. If you use a branch, check <strong>Compare with</strong>.</p>
+<h2 id="deploying-and-testing">Deploying and testing<a class="anchor" href="#deploying-and-testing" aria-label="Link to this section">#</a></h2>
+<h3 id="salesforce-rejected-my-deployment">Salesforce rejected my deployment<a class="anchor" href="#salesforce-rejected-my-deployment" aria-label="Link to this section">#</a></h3>
+<p>Nothing was deployed. Open VS Code's <strong>Problems</strong> panel and go through the entries. A message such as <em>Variable does not exist</em> often means you also need to tick another component that this one uses.</p>
+<h3 id="my-test-still-fails-after-i-fixed-the-code">My test still fails after I fixed the code<a class="anchor" href="#my-test-still-fails-after-i-fixed-the-code" aria-label="Link to this section">#</a></h3>
+<p>Tests run on the code in the org. Deploy the fix first.</p>
+<h3 id="coverage-lines-are-marked-in-the-wrong-place">Coverage lines are marked in the wrong place<a class="anchor" href="#coverage-lines-are-marked-in-the-wrong-place" aria-label="Link to this section">#</a></h3>
+<p>Your file is different from the one in the org. Deploy it and run the tests again.</p>
+<h2 id="packages">Packages<a class="anchor" href="#packages" aria-label="Link to this section">#</a></h2>
+<h3 id="packaging-is-not-turned-on-in-your-dev-hub">&quot;Packaging is not turned on in your Dev Hub&quot;<a class="anchor" href="#packaging-is-not-turned-on-in-your-dev-hub" aria-label="Link to this section">#</a></h3>
+<p>In the Dev Hub's Setup, on the Dev Hub page, turn on <strong>Unlocked Packages and Second-Generation Managed Packages</strong>. Then choose <strong>Refresh</strong> on the Packages screen.</p>
+<h3 id="i-cannot-release-my-version">I cannot release my version<a class="anchor" href="#i-cannot-release-my-version" aria-label="Link to this section">#</a></h3>
+<p>The Release step says why. The usual reasons are coverage below 75%, or a build made without <strong>Measure code coverage</strong>. Build again with it ticked.</p>
+<h2 id="everything-else">Everything else<a class="anchor" href="#everything-else" aria-label="Link to this section">#</a></h2>
+<h3 id="a-task-stopped-when-vs-code-closed">A task stopped when VS Code closed<a class="anchor" href="#a-task-stopped-when-vs-code-closed" aria-label="Link to this section">#</a></h3>
+<p>Choose it under <strong>Activity</strong>. Work that Salesforce was still doing, such as building a package or a scratch org, can be continued.</p>
+<h2 id="still-stuck">Still stuck?<a class="anchor" href="#still-stuck" aria-label="Link to this section">#</a></h2>
+<p><a href="https://github.com/crownplum/crownmap/issues/new/choose" rel="noopener">Report the problem</a>. Reports are public, so leave out org names, passwords and customer data.</p>
+<div class="next"><a href="recipes.html"><small>Previous</small>Everyday recipes</a><a class="fwd" href="glossary.html"><small>Next</small>Glossary and shortcuts</a></div>
+<footer>CrownMap by Crownplum. Not affiliated with or endorsed by Salesforce.</footer></main>
+<div class="toc"><h2>On this page</h2><ul><li><a href="#setting-up">Setting up</a></li><li><a href="#orgs">Orgs</a></li><li><a href="#map">Map</a></li><li><a href="#deploying-and-testing">Deploying and testing</a></li><li><a href="#packages">Packages</a></li><li><a href="#everything-else">Everything else</a></li><li><a href="#still-stuck">Still stuck?</a></li></ul></div></div>
+<script src="search.js"></script><script src="guide.js"></script></body></html>

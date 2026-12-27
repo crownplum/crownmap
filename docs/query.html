@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query – CrownMap guide</title>
+<meta name="description" content="Reads records from an org using SOQL, Salesforce's query language. Queries never change an org, so they work on locked orgs.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="guide.css"><script src="theme.js"></script></head>
+<body><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28">CrownMap <span>guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><ul id="found" hidden></ul></div><button type="button" id="theme" aria-label="Change between light and dark">Theme</button></header>
+<div class="layout"><nav id="nav" aria-label="Guide"><h2>Start here</h2><ul><li><a href="index.html">Welcome</a></li><li><a href="install.html">Install and set up</a></li><li><a href="first-steps.html">Your first 15 minutes</a></li><li><a href="safety.html">Safe by default</a></li></ul><h2>Understand your project</h2><ul><li><a href="map.html">Map: Paths and Layers</a></li><li><a href="data-model.html">Map: Data model</a></li><li><a href="agents.html">Map: AI agents</a></li><li><a href="on-save.html">Map: On save</a></li><li><a href="impact.html">Map: Impact and Changes</a></li><li><a href="access.html">Map: Access</a></li></ul><h2>Work with orgs</h2><ul><li><a href="orgs.html">Orgs and scratch orgs</a></li><li><a href="deploy.html">Deploy and retrieve</a></li><li><a href="tests.html">Apex tests</a></li><li><a href="query.html" aria-current="page">Query</a></li><li><a href="commands.html">All commands</a></li></ul><h2>Ship</h2><ul><li><a href="packages.html">Packages</a></li></ul><h2>Look it up</h2><ul><li><a href="recipes.html">Everyday recipes</a></li><li><a href="problems.html">Fix a problem</a></li><li><a href="glossary.html">Glossary and shortcuts</a></li></ul></nav>
+<main id="main"><h1>Query</h1>
+<p>Reads records from an org using SOQL, Salesforce's query language. Queries never change an org, so they work on locked orgs.</p>
+<figure><a class="only-light" href="images/query-light.webp"><img src="images/query-light.webp" alt="A query and its results" loading="lazy"></a><a class="only-dark" href="images/query-dark.webp"><img src="images/query-dark.webp" alt="A query and its results" loading="lazy"></a><figcaption>A query and its results</figcaption></figure>
+<h2 id="run-a-query">Run a query<a class="anchor" href="#run-a-query" aria-label="Link to this section">#</a></h2>
+<ol><li>Choose <strong>Query</strong> and pick the org.</li><li>Type your query. Suggestions for objects, fields and related records appear as you type.</li><li>Choose <strong>Run query</strong>.</li></ol>
+<div class="table"><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td>Tab</td><td>Accepts the first suggestion</td></tr><tr><td>Arrow keys, then Enter</td><td>Takes another suggestion</td></tr><tr><td>Control+Space</td><td>Shows suggestions again</td></tr><tr><td>Command+Enter (Mac) or Control+Enter (Windows)</td><td>Runs the query</td></tr></tbody></table></div>
+<p><strong>Earlier queries</strong> brings back one you ran before.</p>
+<h2 id="queries-to-try">Queries to try<a class="anchor" href="#queries-to-try" aria-label="Link to this section">#</a></h2>
+<p>The ten newest accounts:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><b>SELECT</b> Id, Name, CreatedDate <b>FROM</b> Account <b>ORDER BY</b> CreatedDate <b>DESC</b> <b>LIMIT</b> 10</code></pre></div>
+<p>Contacts with the name of their account:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><b>SELECT</b> Name, Email, Account.Name <b>FROM</b> Contact <b>WHERE</b> Account.Name != <b>null</b></code></pre></div>
+<p>How many open cases each priority has:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><b>SELECT</b> Priority, <b>COUNT</b>(Id) <b>FROM</b> Case <b>WHERE</b> IsClosed = <b>false</b> <b>GROUP BY</b> Priority</code></pre></div>
+<p>Accounts with their contacts:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><b>SELECT</b> Name, (<b>SELECT</b> Name, Email <b>FROM</b> Contacts) <b>FROM</b> Account <b>LIMIT</b> 20</code></pre></div>
+<h2 id="use-the-results">Use the results<a class="anchor" href="#use-the-results" aria-label="Link to this section">#</a></h2>
+<ul><li>Choose a column heading to sort.</li><li>Choose the button at the start of a row to open that record in your browser.</li><li><strong>Save as CSV</strong> opens in Excel or Google Sheets. <strong>Save as JSON</strong> suits programs.</li></ul>
+<p>A saved file holds real data. Be careful where you put it, and keep it out of Git.</p>
+<p><strong>Stop at 2,000 rows</strong> protects you from waiting for a huge result. Untick it when you need everything.</p>
+<h2 id="look-at-setup-data">Look at setup data<a class="anchor" href="#look-at-setup-data" aria-label="Link to this section">#</a></h2>
+<p>Tick <strong>Use the Tooling API</strong> to read things such as Apex classes and Flow versions:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><b>SELECT</b> Name, LengthWithoutComments <b>FROM</b> ApexClass <b>ORDER BY</b> LengthWithoutComments <b>DESC</b> <b>LIMIT</b> 10</code></pre></div>
+<h2 id="what-is-refused">What is refused<a class="anchor" href="#what-is-refused" aria-label="Link to this section">#</a></h2>
+<p><code>FOR VIEW</code>, <code>FOR REFERENCE</code> and <code>FOR UPDATE</code> are refused, because they change or lock records.</p>
+<div class="next"><a href="tests.html"><small>Previous</small>Apex tests</a><a class="fwd" href="commands.html"><small>Next</small>All commands</a></div>
+<footer>CrownMap by Crownplum. Not affiliated with or endorsed by Salesforce.</footer></main>
+<div class="toc"><h2>On this page</h2><ul><li><a href="#run-a-query">Run a query</a></li><li><a href="#queries-to-try">Queries to try</a></li><li><a href="#use-the-results">Use the results</a></li><li><a href="#look-at-setup-data">Look at setup data</a></li><li><a href="#what-is-refused">What is refused</a></li></ul></div></div>
+<script src="search.js"></script><script src="guide.js"></script></body></html>
