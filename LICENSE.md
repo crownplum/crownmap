@@ -19,7 +19,7 @@ Copyright (c) 2026 Crownplum. All rights reserved.
 
 ## Parts made by others
 
-CrownMap contains open source software, listed in THIRD-PARTY-NOTICES.md inside the extension. Each part has its own licence, and nothing here limits the rights that licence gives you.
+CrownMap contains [open source software made by others](https://github.com/crownplum/crownmap/blob/main/THIRD-PARTY-NOTICES.md). The same list comes inside the extension. Each part has its own licence, and nothing here limits the rights that licence gives you.
 
 ## No warranty
 
